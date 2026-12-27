@@ -1,0 +1,8 @@
+﻿sample_id,expected_category,expected_priority,ticket_text
+TKT-001,Network,P2 - High (confirm scope),Several users on VLAN 20 on the second floor cannot access the hospital intranet. Browser shows ERR_CONNECTION_TIMED_OUT. The issue started at 08:40 AM. Administration block users are not affected.
+TKT-002,DNS,P3 - Provisional; impact needs confirmation,The intranet hostname cannot be resolved from my laptop. DNS name resolution fails and nslookup returns an unknown host. This started at 09:15 AM. I have not checked other users.
+TKT-003,Authentication,P3 - Normal,Only my account cannot log in to Active Directory. The error says account locked. The problem started at 10 AM. MFA prompt is not appearing.
+TKT-004,Database,P2 - High (confirm scope),The billing application reports SQL Server database connection failed. Several users in the billing department are affected since 11:20 AM. Exact sanitized error: connection timeout.
+TKT-005,Storage,P3 - Provisional; impact needs confirmation,The shared storage volume on server file01 is almost full and reports I/O errors. The issue started today at 07:30 AM. The affected share is the department file share and free capacity is 2 GB.
+TKT-006,Application,P1 - Critical (confirm impact),The hospital application returns HTTP 503 Service Unavailable for all users across the entire hospital. The issue started at 12:05 PM in production. Browser is Microsoft Edge.
+TKT-007,Server,P3 - Provisional; impact needs confirmation,The application server app01 is refusing connections. The production service appears unavailable since 01:10 PM. Monitoring reports service unavailable; please investigate.

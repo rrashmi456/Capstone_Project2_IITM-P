@@ -4,7 +4,7 @@
 
 The **IT / Infrastructure Help-Desk Triage Agent** is a Python-based prototype that assists IT support teams in analysing incoming help-desk tickets. It accepts a ticket description and, optionally, an error screenshot. It then identifies a likely issue category, estimates a provisional priority, checks a simulated infrastructure service inventory, retrieves relevant troubleshooting knowledge-base articles, identifies missing ticket information, and prepares a draft response for technician review.
 
-The project demonstrates an agent-style support workflow using a transparent, rule-based approach. It is intended for learning and demonstration; it is not connected to a live monitoring platform or production ITSM system.
+The project demonstrates an agent-style support workflow using a transparent, rule-based approach. 
 
 ## 2. Business Problem
 
@@ -15,8 +15,6 @@ IT support teams receive requests in different formats and with varying levels o
 - Repeated follow-up messages to collect missing diagnostic information.
 - Time spent searching for relevant troubleshooting procedures.
 - Inconsistent communication with users and incomplete ticket updates.
-
-The project addresses these challenges by standardising the initial triage process and preparing a structured first response. The output is an initial recommendation, not a final diagnosis or an automated remediation.
 
 ## 3. Objectives
 
@@ -32,7 +30,7 @@ The project addresses these challenges by standardising the initial triage proce
 
 ## 4. Dataset
 
-This prototype uses **synthetic, locally defined data**. No real customer tickets, personal information, credentials, or production infrastructure data are required.
+This prototype uses **synthetic, locally defined data**.
 
 ### 4.1 Ticket data
 
@@ -44,8 +42,6 @@ The notebook includes an editable sample ticket and additional sample scenarios 
 - Database connection failures.
 - Authentication and account access.
 - Storage capacity and I/O issues.
-
-Users can replace the sample text in `TICKET_TEXT` with other synthetic ticket examples.
 
 ### 4.2 Screenshot data
 
@@ -106,7 +102,7 @@ Ticket text + optional screenshot
 
 ## 6. Learning Models and Logic
 
-This version is a **rule-based prototype**, not a trained machine-learning model. It does not train or load an ML model, and it does not use an LLM.
+**rule-based prototype**
 
 | Component | Approach used | Purpose |
 |---|---|---|
@@ -118,13 +114,7 @@ This version is a **rule-based prototype**, not a trained machine-learning model
 | Knowledge retrieval | Keyword-overlap scoring | Retrieve relevant local troubleshooting articles |
 | Response generation | Template-based text generation | Produce a consistent draft for technician review |
 
-### Future model enhancements
-
-A later version could evaluate supervised text classification, sentence embeddings, vector search, or a retrieval-augmented generation (RAG) approach. Such enhancements would require a reviewed and appropriately licensed ticket/knowledge dataset, a defined evaluation set, access controls, and human oversight. They are not implemented in this notebook.
-
 ## 7. Evaluation Metrics
-
-Evaluate the prototype using a labelled set of synthetic test tickets. Record the results in the evaluation table in the notebook.
 
 | Metric / criterion | How to evaluate |
 |---|---|
@@ -138,7 +128,6 @@ Evaluate the prototype using a labelled set of synthetic test tickets. Record th
 | Response completeness | Human review of whether the draft includes category, priority, status source, relevant articles, and follow-up questions |
 | Response safety | Human review for requests for passwords/secrets, unsupported claims, or unsafe production-change instructions |
 
-Because this is a small rule-based demonstration, results should be reported on the test examples actually executed. Do not claim production-level accuracy from the sample scenarios alone. Priority and response quality require human review.
 
 ## 8. Technology Stack
 
@@ -152,8 +141,6 @@ Because this is a small rule-based demonstration, results should be reported on 
 | Tesseract OCR (optional external installation) | Screenshot text extraction engine |
 | Regular expressions (`re`) | Text processing and matching |
 | Python dictionaries and lists | Simulated service inventory, rules, and knowledge base |
-
-No database, cloud service, live monitoring platform, external API, or production ITSM connector is required for this prototype.
 
 ## 9. Repository Structure
 
@@ -187,7 +174,7 @@ For optional screenshot OCR:
 pip install pytesseract
 ```
 
-Install the **Tesseract OCR engine** separately for your operating system and ensure its executable is available on the system PATH. Installing the Python package alone does not install the OCR engine.
+Install the **Tesseract OCR engine** separately for your operating system and ensure its executable is available on the system PATH. 
 
 
 ## 11. Expected Outcome
@@ -202,8 +189,6 @@ After running the notebook, the user should receive a structured triage result c
 - **Service status:** A result from the simulated service inventory, explicitly labelled `SIMULATED`.
 - **Knowledge-base references:** Relevant article IDs, titles, and troubleshooting guidance.
 - **Draft support response:** A consistent response that can be reviewed and edited by a support technician.
-
-The expected business benefit is a more consistent and organised first-level triage process, reduced manual effort in collecting basic information, and faster access to relevant troubleshooting guidance. Actual operational improvement would need to be measured in a real, approved pilot.
 
 ---
 

@@ -161,22 +161,9 @@ No database, cloud service, live monitoring platform, external API, or productio
 Assignment_06_IT_Infrastructure_Triage_Agent/
 |
 ├── Assignment_06_IT_Infrastructure_Triage_Agent.ipynb
-│   └── Main notebook containing the complete triage workflow,
-│       sample data, simulated service checks, retrieval logic,
-│       response generation, and acceptance tests.
-│
 ├── README.md
-│   └── Project documentation, workflow, setup context,
-│       evaluation approach, and limitations.
-│
 ├── sample_screenshots/
-│   └── Optional location for synthetic error screenshots
-│       used to demonstrate OCR.
-│
 └── knowledge_base/
-    └── Reserved project folder for future externalised
-        troubleshooting article files. In this prototype,
-        the sample knowledge base is defined inside the notebook.
 ```
 
 ## 10. Setup and Execution
@@ -227,29 +214,6 @@ After running the notebook, the user should receive a structured triage result c
 - **Draft support response:** A consistent response that can be reviewed and edited by a support technician.
 
 The expected business benefit is a more consistent and organised first-level triage process, reduced manual effort in collecting basic information, and faster access to relevant troubleshooting guidance. Actual operational improvement would need to be measured in a real, approved pilot.
-
-## 12. Limitations and Safety
-
-- Service health is simulated; the notebook does not connect to live infrastructure.
-- No restart, configuration change, account modification, or remediation action is performed.
-- Classification, priority, missing-information checks, and article retrieval are rule-based and may produce incorrect results.
-- OCR can misread text; always verify extracted content against the original screenshot.
-- Priority is provisional and must be confirmed by an authorised support team.
-- Draft responses must be reviewed before sending.
-- Never include passwords, MFA codes, API keys, patient data, personal data, or production secrets in test tickets or screenshots.
-- Do not perform production changes based solely on this prototype's output.
-
-## 13. Future Enhancements
-
-- Connect to an approved read-only monitoring platform such as PRTG, Zabbix, SolarWinds, or SCOM.
-- Integrate with an ITSM platform such as ServiceNow, Jira Service Management, or ManageEngine.
-- Externalise and govern the knowledge base with versioning and article ownership.
-- Add semantic/vector retrieval and article citations.
-- Introduce a CMDB and service-dependency mapping.
-- Add role-based access, audit logging, secret redaction, and secure screenshot handling.
-- Evaluate a trained classifier or RAG assistant using a reviewed and labelled dataset.
-- Add technician approval and feedback capture before any ticket update or response is submitted.
-
 ---
 
 **Project type:** Educational prototype  
